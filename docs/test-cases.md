@@ -50,22 +50,22 @@
 
 | ID | Title | Priority | Type | Steps & Expected / Actual Result |
 | :--- | :--- | :---: | :---: | :--- |
-| **TC-03** | Remove item from cart updates badge | P2 | Positive | Add 2 items $\rightarrow$ open cart $\rightarrow$ remove Bike Light $\rightarrow$ **Expected:** Badge updates to `1`. |
-| **TC-04** | Login fails with invalid password | P1 | Negative | Enter `standard_user` + `wrong_pass` $\rightarrow$ **Expected:** `Username and password do not match` error shown. |
-| **TC-05** | Login fails with empty username | P2 | Negative | Click Login with blank fields $\rightarrow$ **Expected:** `Epic sadface: Username is required`. |
-| **TC-06** | Login fails with empty password | P2 | Negative | Enter username only $\rightarrow$ **Expected:** `Epic sadface: Password is required`. |
-| **TC-07** | Direct `/inventory.html` access blocked when logged out | P1 | Negative | Visit `/inventory.html` without session $\rightarrow$ **Expected:** Redirected to `/` with access error. |
-| **TC-08** | Direct `/checkout-step-one.html` access blocked when logged out | P1 | Negative | Visit `/checkout-step-one.html` without session $\rightarrow$ **Expected:** Redirected to `/` with access error. |
-| **TC-09** | Checkout blocks empty First Name | P2 | Negative | Submit empty checkout form $\rightarrow$ **Expected:** `Error: First Name is required`. |
-| **TC-10** | Checkout blocks empty Postal Code | P2 | Negative | Fill First & Last Name only $\rightarrow$ **Expected:** `Error: Postal Code is required`. |
-| **TC-11** | Checkout with empty cart | P2 | Edge | Open `/cart.html` with 0 items $\rightarrow$ click Checkout $\rightarrow$ fill info $\rightarrow$ Finish. **Expected:** Checkout blocked when cart is empty. **Actual:** Checkout proceeds with `$0.00` total and completes an empty order $\rightarrow$ **Defect (`DEF-01`)**. |
-| **TC-12** | Sort products by Price (low to high) | P3 | Positive | Select `lohi` $\rightarrow$ **Expected:** Onesie ($7.99) first; Fleece Jacket ($49.99) last. |
-| **TC-13** | Sort products by Name (Z to A) | P3 | Positive | Select `za` $\rightarrow$ **Expected:** `Test.allTheThings() T-Shirt (Red)` first. |
-| **TC-14** | Logout terminates session cleanly | P1 | Positive | Open menu $\rightarrow$ click Logout $\rightarrow$ **Expected:** Redirected to `/` with cleared inputs. |
-| **TC-15** | Reset App State clears cart | P3 | Positive | Add items $\rightarrow$ menu $\rightarrow$ `Reset App State` $\rightarrow$ **Expected:** Cart badge disappears. |
-| **TC-16** | International alphanumeric postal code accepted | P3 | Edge | Enter `SW1A 1AA` in Postal Code $\rightarrow$ **Expected:** Advances to Checkout Overview cleanly. |
-| **TC-17** | Cart persists across browser reload | P2 | Edge | Add Backpack $\rightarrow$ `page.reload()` $\rightarrow$ **Expected:** Badge remains `1`. |
-| **TC-18** | Browser back navigation after order completion | P3 | Edge | Complete order on `/checkout-complete.html` $\rightarrow$ click browser Back. **Expected:** Cart stays empty and duplicate order cannot be submitted. **Actual:** Browser navigates back to `/checkout-step-two.html` showing `$0.00` totals; clicking Finish re-opens `/checkout-complete.html` without items $\rightarrow$ **Defect (`DEF-02`)**. |
+| **TC-03** | Remove item from cart updates badge | P2 | Positive | Add 2 items → open cart → remove Bike Light → **Expected:** Badge updates to `1`. |
+| **TC-04** | Login fails with invalid password | P1 | Negative | Enter `standard_user` + `wrong_pass` → **Expected:** `Username and password do not match` error shown. |
+| **TC-05** | Login fails with empty username | P2 | Negative | Click Login with blank fields → **Expected:** `Epic sadface: Username is required`. |
+| **TC-06** | Login fails with empty password | P2 | Negative | Enter username only → **Expected:** `Epic sadface: Password is required`. |
+| **TC-07** | Direct `/inventory.html` access blocked when logged out | P1 | Negative | Visit `/inventory.html` without session → **Expected:** Redirected to `/` with access error. |
+| **TC-08** | Direct `/checkout-step-one.html` access blocked when logged out | P1 | Negative | Visit `/checkout-step-one.html` without session → **Expected:** Redirected to `/` with access error. |
+| **TC-09** | Checkout blocks empty First Name | P2 | Negative | Submit empty checkout form → **Expected:** `Error: First Name is required`. |
+| **TC-10** | Checkout blocks empty Postal Code | P2 | Negative | Fill First & Last Name only → **Expected:** `Error: Postal Code is required`. |
+| **TC-11** | Checkout with empty cart | P2 | Edge | Open `/cart.html` with 0 items → click Checkout → fill info → Finish. **Expected:** Checkout blocked when cart is empty. **Actual:** Checkout proceeds with `$0.00` total and completes an empty order → **Defect (`DEF-01`)**. |
+| **TC-12** | Sort products by Price (low to high) | P3 | Positive | Select `lohi` → **Expected:** Onesie ($7.99) first; Fleece Jacket ($49.99) last. |
+| **TC-13** | Sort products by Name (Z to A) | P3 | Positive | Select `za` → **Expected:** `Test.allTheThings() T-Shirt (Red)` first. |
+| **TC-14** | Logout terminates session cleanly | P1 | Positive | Open menu → click Logout → **Expected:** Redirected to `/` with cleared inputs. |
+| **TC-15** | Reset App State clears cart | P3 | Positive | Add items → menu → `Reset App State` → **Expected:** Cart badge disappears. |
+| **TC-16** | International alphanumeric postal code accepted | P3 | Edge | Enter `SW1A 1AA` in Postal Code → **Expected:** Advances to Checkout Overview cleanly. |
+| **TC-17** | Cart persists across browser reload | P2 | Edge | Add Backpack → `page.reload()` → **Expected:** Badge remains `1`. |
+| **TC-18** | Browser back navigation after order completion | P3 | Edge | Complete order on `/checkout-complete.html` → click browser Back. **Expected:** Cart stays empty and duplicate order cannot be submitted. **Actual:** Browser navigates back to `/checkout-step-two.html` showing `$0.00` totals; clicking Finish re-opens `/checkout-complete.html` without items → **Defect (`DEF-02`)**. |
 
 ---
 

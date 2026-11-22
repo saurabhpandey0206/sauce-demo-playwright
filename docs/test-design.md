@@ -44,3 +44,6 @@ Evaluate functional UI behavior, business-rule accuracy, and access control on [
 - **Centralized Test Data (`test-data/testData.ts`):** Stores users, products, customer info, tax rate, and expected messages in one `as const` module, eliminating magic strings and numbers.
 - **Fail-Fast Currency Parsing (`utils/money.ts`):** `parseAmount()` validates numeric extraction and throws an explicit error (`Could not read amount from: "..."`) rather than failing silently with `NaN`.
 - **Demo-Only `slowMo`:** Configured in `playwright.config.ts` (`400ms` locally, `0ms` in CI) purely to make browser steps readable on video without adding hardcoded waits (`waitForTimeout`).
+## 6. Automation Selection
+- **`TC-01` (End-to-End Purchase with Price Verification):** Selected because it represents the highest-risk revenue path and validates login, catalogue selection, cart state, checkout submission, and the 8% tax business rule in a single flow.
+- **`TC-02` (Locked-Out User Cannot Log In):** Selected as a high-value negative security check to verify locked accounts are rejected at the login boundary with clear user feedback.
