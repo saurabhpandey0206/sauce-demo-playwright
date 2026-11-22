@@ -46,7 +46,7 @@
 
 ---
 
-## Additional Designed Test Cases (TC-03 to TC-18)
+## Additional Candidate Test Cases (TC-03 to TC-18)
 
 | ID | Title | Priority | Type | Steps & Expected / Actual Result |
 | :--- | :--- | :---: | :---: | :--- |
@@ -66,6 +66,17 @@
 | **TC-16** | International alphanumeric postal code accepted | P3 | Edge | Enter `SW1A 1AA` in Postal Code → **Expected:** Advances to Checkout Overview cleanly. |
 | **TC-17** | Cart persists across browser reload | P2 | Edge | Add Backpack → `page.reload()` → **Expected:** Badge remains `1`. |
 | **TC-18** | Browser back navigation after order completion | P3 | Edge | Complete order on `/checkout-complete.html` → click browser Back. **Expected:** Cart stays empty and duplicate order cannot be submitted. **Actual:** Browser navigates back to `/checkout-step-two.html` showing `$0.00` totals; clicking Finish re-opens `/checkout-complete.html` without items → **Defect (`DEF-02`)**. |
+
+---
+
+## Test Design Techniques Applied
+
+| Technique | How It Was Applied | Test Cases | Findings / Value |
+| :--- | :--- | :--- | :--- |
+| **Equivalence Partitioning (EP)** | Grouped authentication and checkout inputs into valid vs. invalid partitions (valid user, locked-out user, wrong password, blank required fields). | `TC-01`, `TC-02`, `TC-04`–`TC-06`, `TC-09`, `TC-10` | Avoids redundant input combinations while covering every rejection rule. |
+| **Boundary Value Analysis (BVA)** | Tested cart item count at the `0`-item lower boundary and checkout postal codes with international alphanumeric strings. | `TC-11`, `TC-16` | Exposed **`DEF-01`** (checkout succeeds with an empty `0`-item cart). |
+| **Decision Table Testing** | Verified business-rule outcomes across cart state and pricing combinations (`Item total = sum of prices`, `Tax = 8% of subtotal`, `Total = subtotal + tax`). | `TC-01`, `TC-03` | Validates exact financial calculation rules rather than hardcoded UI strings. |
+| **State Transition Testing** | Tested session and order lifecycle transitions (`Logged Out → Logged In → Cart Populated → Order Complete → Browser Back / Logout`). | `TC-01`, `TC-07`, `TC-08`, `TC-14`, `TC-17`, `TC-18` | Exposed **`DEF-02`** (browser Back from completed order reopens overview and allows duplicate `$0.00` submission). |
 
 ---
 
