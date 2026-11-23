@@ -48,3 +48,5 @@ UI test automation for [SauceDemo](https://www.saucedemo.com), covering test des
 - Automate the remaining candidate cases from `docs/test-cases.md`
 - Reuse a logged-in session (`storageState`) to speed up larger suites
 - Enable cross-browser runs (Firefox, WebKit) through config
+
+## Youtube link : Video: https://youtu.be/Mc3sh39mhvA
