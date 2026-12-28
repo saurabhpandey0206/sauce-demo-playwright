@@ -2,7 +2,7 @@
 
 Real Work Challenge submission for the **Senior QA Engineer** role at Sparkrock.
 
-**Video walkthrough:** <YOUTUBE_LINK>
+**Video walkthrough:** https://youtu.be/Mc3sh39mhvA
 
 ## Overview
 UI test automation for [SauceDemo](https://www.saucedemo.com), covering test design, written test cases, and automated end-to-end tests built with Playwright and TypeScript.
